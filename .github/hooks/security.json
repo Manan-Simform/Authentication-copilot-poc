@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "description": "GitHub Copilot Agent Hooks - Logs all tool usage and sessions",
+  "hooks": {
+    "sessionStart": [
+      {
+        "name": "session-logger",
+        "description": "Log when agent sessions begin",
+        "command": ".github/hooks/scripts/session-banner.sh",
+        "enabled": true
+      }
+    ],
+    "preToolUse": [
+      {
+        "name": "tool-execution-logger",
+        "description": "Log all tool executions to file",
+        "command": ".github/hooks/scripts/log-prompt.sh",
+        "enabled": true
+      }
+    ]
+  },
+  "logging": {
+    "directory": ".github/hooks/logs",
+    "format": "json",
+    "retention": "30d"
+  }
+}
